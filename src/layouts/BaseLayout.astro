@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { fontStack, site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const themeStyle = [
+  `--site-primary: ${site.colors.primary}`,
+  `--site-primary-hover: ${site.colors.primaryHover}`,
+  `--site-accent: ${site.colors.accent}`,
+  `--site-accent-hover: ${site.colors.accentHover}`,
+  `--site-neon: ${site.colors.neon}`,
+  `--site-neon-alt: ${site.colors.neonAlt}`,
+  `--site-on-primary: ${site.colors.onPrimary}`,
+  `--site-on-accent: ${site.colors.onAccent}`,
+  `--site-background: ${site.colors.background}`,
+  `--site-surface: ${site.colors.surface}`,
+  `--site-ink: ${site.colors.ink}`,
+  `--site-muted: ${site.colors.muted}`,
+  `--site-line: ${site.colors.line}`,
+  `--site-font-display: ${fontStack(site.fonts.display)}`,
+  `--site-font-body: ${fontStack(site.fonts.body)}`,
+].join('; ');
+---
+
+<!doctype html>
+<html lang="en" style={themeStyle}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={site.colors.primary} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&family=Instrument+Sans:wght@400;500&display=swap"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-screen flex-col bg-background">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[2px] focus:bg-white focus:px-4 focus:py-3 focus:text-[15px] focus:font-medium focus:text-brand"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

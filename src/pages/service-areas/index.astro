@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import { phoneHref, site, townHref } from '../../lib/site';
+
+const pageTitle = `Service Areas | ${site.name}`;
+const pageDescription = `See the towns served by ${site.name} for ${site.trade} services around ${site.address.city}, ${site.address.state}.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow="Service areas"
+    title={`${site.trade} service areas around ${site.address.city}`}
+    intro={`${site.name} works in ${site.address.city}, ${site.address.state} and nearby towns. Choose a town to see local details and the services available there.`}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas' },
+    ]}
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/contact/#quote" class="btn btn-accent">Request a Quote</a>
+      <a href={phoneHref()} class="btn btn-outline-light">Call {site.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section-pad bg-background" aria-label="Towns we serve">
+    <div class="site-container">
+      <div class="border-t border-brand/25">
+        {
+          site.towns.map((town, index) => (
+            <article class="grid gap-5 border-b border-brand/15 py-8 sm:py-10 lg:grid-cols-12 lg:gap-8">
+              <div class="lg:col-span-4">
+                <p class="font-display text-[15px] font-semibold leading-none text-ink/40">
+                  {String(index + 1).padStart(2, '0')}
+                </p>
+                <h2 class="mt-3 text-[32px] leading-[1.02] tracking-[-0.03em] sm:text-[40px]">
+                  <a href={townHref(town.slug)} class="transition-colors duration-200 ease-out hover:text-accent">{town.name}</a>
+                </h2>
+                <a
+                  href={townHref(town.slug)}
+                  class="link-arrow mt-4 text-[15px]"
+                  aria-label={`View ${site.trade} services in ${town.name}`}
+                >
+                  View {town.name}
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+              </div>
+              <div class="lg:col-span-8 lg:pt-1">
+                <p class="max-w-3xl text-body leading-[1.6] text-ink/75 sm:text-body-lg">{town.intro}</p>
+
+                {
+                  town.landmarks.length > 0 && (
+                    <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2" aria-label={`Local areas in ${town.name}`}>
+                      {town.landmarks.map((landmark) => (
+                        <li class="border-b border-brand/15 pb-1 text-[15px] leading-[1.5] text-ink/55">{landmark}</li>
+                      ))}
+                    </ul>
+                  )
+                }
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

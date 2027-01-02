@@ -1,0 +1,444 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import GalleryMosaic from '../components/GalleryMosaic.astro';
+import Icon from '../components/Icon.astro';
+import PlaceholderImage from '../components/PlaceholderImage.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { addressLine, phoneHref, postHref, serviceHref, site, townHref } from '../lib/site';
+
+const featuredServices = site.services.slice(0, 8);
+const featuredTowns = site.towns.slice(0, 13);
+const featuredReviews = site.reviews.slice(0, 3);
+const repairLinks = site.services.slice(0, 4);
+const guideLinks = site.blogPosts.slice(0, 3);
+const heroImage = site.hero.image;
+const aboutIcons = ['spark', 'home', 'shield'] as const;
+---
+
+<BaseLayout title={site.seo.defaultTitle} description={site.seo.description}>
+  <!-- 2. Hero -->
+  <section class="relative overflow-hidden bg-brand text-white">
+    <div class="site-container pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-16">
+      <div class="grid items-start gap-x-12 gap-y-10 lg:grid-cols-12">
+        <div class="hero-enter order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1">
+          <p class="eyebrow flex items-center gap-3 text-white/60">
+            <span class="h-px w-8 shrink-0 bg-white/40" aria-hidden="true"></span>
+            {site.trade} &middot; {site.address.city}, {site.address.state}
+          </p>
+          <h1 class="mt-6 max-w-[13ch] text-[clamp(2.75rem,5.2vw,5rem)] leading-[0.98] tracking-[-0.035em] text-white">
+            {site.name}: {site.trade} in {site.address.city}, {site.address.state}
+          </h1>
+          <p class="mt-6 max-w-xl text-body leading-[1.6] text-white/70 sm:text-body-lg">
+            {site.hero.summary}
+          </p>
+        </div>
+
+        <div class="hero-enter hero-enter-delay order-3 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+          <PlaceholderImage image={heroImage} loading="eager" fetchpriority="high" />
+          <dl class="mt-6 space-y-3 text-[15px] leading-[1.6]">
+            <div class="group flex items-center gap-3">
+              <dt class="sr-only">Address</dt>
+              <span class="icon-tile icon-tile-dark icon-tile-xs" aria-hidden="true">
+                <Icon name="pin" class="h-4 w-4" />
+              </span>
+              <dd class="text-white/75">{addressLine}</dd>
+            </div>
+            <div class="group flex items-center gap-3">
+              <dt class="sr-only">Phone</dt>
+              <span class="icon-tile icon-tile-dark icon-tile-xs" aria-hidden="true">
+                <Icon name="phone" class="h-4 w-4" />
+              </span>
+              <dd>
+                <a href={phoneHref()} class="link-dark-accent text-[15px]">{site.phone}</a>
+              </dd>
+            </div>
+          </dl>
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-white/60">
+            <span class="inline-flex items-center gap-2">
+              <Icon name="wrench" class="h-4 w-4 text-neon" />
+              {site.services.length} services
+            </span>
+            <span class="h-3 w-px bg-white/20" aria-hidden="true"></span>
+            <span class="inline-flex items-center gap-2">
+              <Icon name="pin" class="h-4 w-4 text-neon" />
+              {site.towns.length} nearby towns
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-enter hero-enter-delay order-2 lg:col-span-7 lg:col-start-1 lg:row-start-2">
+          <QuoteForm id="hero-quote" heading="Tell us what you need" variant="compact" />
+        </div>
+      </div>
+    </div>
+    <div class="flex h-1 w-full" aria-hidden="true">
+      <span class="h-full w-3/4 bg-neon"></span>
+      <span class="h-full w-1/4 bg-neon-alt"></span>
+    </div>
+  </section>
+
+  <!-- 3. Services -->
+  <section id="services" class="section-pad bg-background">
+    <div class="site-container">
+      <div class="flex flex-col gap-8 border-b border-brand/15 pb-10 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="What we do"
+          title={`${site.trade} services in ${site.address.city}`}
+          intro="Choose the service that fits your job. Each card links to the full service page."
+        />
+        <a href="/services/" class="btn btn-outline-dark shrink-0">
+          All services
+          <Icon name="arrow-right" class="btn-icon h-4 w-4" />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:gap-x-12">
+        {featuredServices.map((service, index) => <ServiceCard service={service} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About -->
+  <section id="about" class="section-pad bg-surface">
+    <div class="site-container">
+      <SectionHeading eyebrow="Who we are" title={`About ${site.name}`} intro={site.about.intro} />
+
+      <div class="mt-16 space-y-20 lg:mt-20 lg:space-y-28">
+        {
+          site.about.blocks.map((block, index) => (
+            <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div
+                class:list={[
+                  'overflow-hidden lg:col-span-7',
+                  index % 2 === 1 && 'lg:order-2',
+                ]}
+              >
+                <PlaceholderImage image={block.image} />
+              </div>
+              <div class:list={['group lg:col-span-5', index % 2 === 1 && 'lg:order-1']}>
+                <span class="icon-tile icon-tile-feature mb-5" aria-hidden="true">
+                  <Icon name={aboutIcons[index % aboutIcons.length]} class="h-6 w-6" />
+                </span>
+                <p class="eyebrow flex items-center gap-3">
+                  <span class="h-px w-8 shrink-0 bg-brand" aria-hidden="true"></span>
+                  {block.eyebrow}
+                </p>
+                <h3 class="mt-4 text-[clamp(2rem,3vw,2.75rem)] leading-[1.04] tracking-[-0.03em]">{block.title}</h3>
+                <p class="mt-5 text-body text-ink/75 sm:text-body-lg">{block.text}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-16">
+        <a href="/about/" class="btn btn-outline-dark">
+          More about {site.name}
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Process -->
+  <section id="process" class="section-pad bg-background">
+    <div class="site-container">
+      <div class="flex flex-col gap-8 border-b border-brand/15 pb-10 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="How it works"
+          title="A clear process from first call to final check"
+          intro="Five simple steps keep the job clear. You know what happens next and what it will cost before work starts."
+        />
+        <a href="/process/" class="btn btn-outline-dark shrink-0">
+          See the full process
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-12">
+        <ProcessSteps />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Gallery -->
+  <section id="gallery" class="section-pad bg-surface">
+    <div class="site-container">
+      <div class="flex flex-col gap-8 border-b border-brand/15 pb-10 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Our work"
+          title="Recent projects and finished jobs"
+          intro="Photos of finished jobs go here. Each gray box shows the subject and image ratio to add."
+        />
+        <a href="/gallery/" class="btn btn-outline-dark shrink-0">
+          View the gallery
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-12">
+        <GalleryMosaic limit={12} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section id="faq" class="section-pad bg-background">
+    <div class="site-container grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <div class="lg:col-span-5">
+        <SectionHeading
+          eyebrow="FAQ"
+          title="Straight answers to common questions"
+          intro="Short answers about quotes, timing and how the work is done."
+        />
+        <a href="/contact/#quote" class="btn btn-outline-dark mt-8">Ask us a question</a>
+      </div>
+      <FaqList openFirst class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <!-- 8. Service areas -->
+  <section id="service-areas" class="section-pad bg-surface">
+    <div class="site-container grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4">
+        <SectionHeading
+          eyebrow="Where we work"
+          title={`Serving ${site.address.city} and nearby towns`}
+          intro="Choose your town to see local service details and the full service list."
+        />
+        <a href="/service-areas/" class="btn btn-outline-dark mt-8">
+          All service areas
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <ul class="grid border-t border-brand/25 sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+        {
+          featuredTowns.map((town, index) => (
+            <li class="border-b border-brand/15">
+              <a
+                href={townHref(town.slug)}
+                class="group flex items-baseline justify-between gap-4 py-4 font-display text-[21px] font-semibold leading-[1.15] tracking-[-0.02em] text-brand transition-colors duration-200 ease-out hover:text-accent sm:text-[23px]"
+              >
+                <span class="flex min-w-0 items-baseline gap-3">
+                  <span class="font-body text-[13px] font-normal tracking-normal text-ink/40">{String(index + 1).padStart(2, '0')}</span>
+                  <span>{town.name}</span>
+                </span>
+                <span class="icon-tile icon-tile-sm icon-tile-arrow self-center" aria-hidden="true">
+                  <Icon name="arrow-up-right" class="h-4 w-4" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. Reviews -->
+  <section id="reviews" class="section-pad bg-background">
+    <div class="site-container">
+      <div class="flex flex-col gap-8 border-b border-brand/15 pb-10 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="Reviews"
+          title="What customers say"
+          intro="Real customer feedback goes here. Add each review to site.json before launch."
+        />
+        <a href="/reviews/#leave-a-review" class="btn btn-accent shrink-0">
+          <Icon name="spark" class="h-4 w-4" />
+          Leave a review
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-0">
+        {featuredReviews[0] && <ReviewCard review={featuredReviews[0]} featured class="lg:col-span-7 lg:pr-12" />}
+        <div class="space-y-10 lg:col-span-5 lg:border-l lg:border-brand/15 lg:pl-12">
+          {featuredReviews.slice(1).map((review) => <ReviewCard review={review} />)}
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <a href="/reviews/" class="link-arrow text-[15px]">
+          Read all reviews
+          <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Local information -->
+  <section id="local-info" class="section-pad bg-surface">
+    <div class="site-container">
+      <SectionHeading
+        eyebrow="Local help"
+        title={`${site.trade} help in ${site.address.city}`}
+        intro="The local details customers need before they call, from common problems to seasonal jobs."
+      />
+
+      <div class="mt-14 grid gap-x-12 gap-y-12 lg:grid-cols-12">
+        <article class="group border-t border-brand/25 pt-6 lg:col-span-6">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile icon-tile-feature" aria-hidden="true">
+              <Icon name="pin" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[28px] leading-[1.08] tracking-[-0.02em] sm:text-[32px]">Where we are</h3>
+          </div>
+          <p class="mt-4 max-w-xl text-body text-ink/75 sm:text-body-lg">{site.localInfo.whereWeAre}</p>
+          <div class="mt-6 border-l-2 border-brand pl-5">
+            <p class="font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.015em] text-brand">{addressLine}</p>
+            <a href={phoneHref()} class="link mt-2 inline-flex text-body">{site.phone}</a>
+          </div>
+          <a href="/contact/" class="link-arrow mt-6 text-[15px]">
+            Contact details and hours
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </article>
+
+        <article class="group border-t border-brand/25 pt-6 lg:col-span-6 lg:border-l lg:border-brand/15 lg:pl-12">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile icon-tile-feature" aria-hidden="true">
+              <Icon name="phone" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[28px] leading-[1.08] tracking-[-0.02em] sm:text-[32px]">What happens when you call</h3>
+          </div>
+          <p class="mt-4 max-w-xl text-body text-ink/75 sm:text-body-lg">{site.localInfo.whenYouCall}</p>
+          <a href={phoneHref()} class="btn btn-outline-dark mt-6">
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"></path>
+            </svg>
+            Call {site.phone}
+          </a>
+        </article>
+
+        <article class="group border-t border-brand/25 pt-6 lg:col-span-4">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile icon-tile-feature" aria-hidden="true">
+              <Icon name="alert" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[26px] leading-[1.08] tracking-[-0.02em]">Common problems</h3>
+          </div>
+          <ul class="mt-4 border-b border-brand/10">
+            {
+              site.localInfo.commonProblems.map((problem) => (
+                <li class="flex gap-3 border-t border-brand/10 py-3 text-body leading-[1.6] text-ink/75">
+                  <span class="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-brand/50" aria-hidden="true"></span>
+                  <span>{problem}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="group border-t border-brand/25 pt-6 lg:col-span-4">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile icon-tile-feature" aria-hidden="true">
+              <Icon name="calendar" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[26px] leading-[1.08] tracking-[-0.02em]">Seasonal jobs</h3>
+          </div>
+          <ul class="mt-4 border-b border-brand/10">
+            {
+              site.localInfo.seasonalJobs.map((job) => (
+                <li class="flex gap-3 border-t border-brand/10 py-3 text-body leading-[1.6] text-ink/75">
+                  <span class="mt-[11px] h-1 w-1 shrink-0 rounded-full bg-brand/50" aria-hidden="true"></span>
+                  <span>{job}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="group bg-brand p-6 text-white sm:p-8 lg:col-span-4">
+          <p class="eyebrow flex items-center gap-3 text-white/55">
+            <span class="h-px w-8 shrink-0 bg-white/35" aria-hidden="true"></span>
+            Urgent jobs
+          </p>
+          <div class="mt-4 flex items-center gap-4">
+            <span class="icon-tile icon-tile-dark icon-tile-feature" aria-hidden="true">
+              <Icon name="zap" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[30px] leading-[1.05] tracking-[-0.02em] text-white">Need help soon?</h3>
+          </div>
+          <p class="mt-4 text-body leading-[1.6] text-white/70">{site.localInfo.urgentNote}</p>
+          <a href={phoneHref()} class="btn btn-accent mt-7">Call {site.phone}</a>
+        </article>
+
+        <article class="group border-t border-brand/25 pt-6 lg:col-span-6">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile icon-tile-feature" aria-hidden="true">
+              <Icon name="wrench" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[28px] leading-[1.08] tracking-[-0.02em] sm:text-[30px]">Jobs with their own page</h3>
+          </div>
+          <p class="mt-3 text-body text-ink/70">Go straight to the service you need:</p>
+          <ul class="mt-5 border-t border-brand/15">
+            {
+              repairLinks.map((service) => (
+                <li class="border-b border-brand/15">
+                  <a
+                    href={serviceHref(service.slug)}
+                    class="group flex items-center justify-between gap-4 py-4 font-display text-[21px] font-semibold leading-[1.2] tracking-[-0.015em] text-brand transition-colors duration-200 ease-out hover:text-accent"
+                  >
+                    <span>{service.name}</span>
+                    <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="group border-t border-brand/25 pt-6 lg:col-span-6">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile icon-tile-feature" aria-hidden="true">
+              <Icon name="book-open" class="h-6 w-6" />
+            </span>
+            <h3 class="text-[28px] leading-[1.08] tracking-[-0.02em] sm:text-[30px]">Helpful guides</h3>
+          </div>
+          <p class="mt-3 text-body text-ink/70">Read before you book:</p>
+          <ul class="mt-5 border-t border-brand/15">
+            {
+              guideLinks.map((post) => (
+                <li class="border-b border-brand/15">
+                  <a
+                    href={postHref(post.slug)}
+                    class="group flex items-start justify-between gap-4 py-4 font-display text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] text-brand transition-colors duration-200 ease-out hover:text-accent"
+                  >
+                    <span>
+                      {post.title}
+                      <span class="mt-1.5 block font-body text-[13px] font-normal tracking-normal text-ink/50">{post.publishedAt}</span>
+                    </span>
+                    <svg class="mt-1 h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CTA band -->
+  <CtaBand />
+</BaseLayout>

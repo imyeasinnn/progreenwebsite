@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { phoneHref, site } from '../lib/site';
+---
+
+<section class="border-t-2 border-neon bg-brand text-white">
+  <div class="site-container grid items-end gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:gap-12 lg:py-28">
+    <div class="lg:col-span-7">
+      <p class="eyebrow flex items-center gap-3 text-white/55">
+        <span class="h-px w-8 shrink-0 bg-white/35" aria-hidden="true"></span>
+        Ready when you are
+      </p>
+      <h2 class="mt-5 max-w-3xl text-[clamp(2.25rem,4.4vw,4rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-white">
+        Request a quote for your {site.trade} job.
+      </h2>
+    </div>
+    <div class="lg:col-span-5">
+      <p class="max-w-md text-body leading-[1.6] text-white/65 sm:text-body-lg">
+        Call {site.phone} or send a short request. We will tell you what happens next.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href="/contact/#quote" class="btn btn-accent w-full sm:w-auto">
+          Request a Quote
+          <Icon name="arrow-right" class="btn-icon h-4 w-4" />
+        </a>
+        <a href={phoneHref()} class="btn btn-outline-light w-full sm:w-auto">
+          <Icon name="phone" class="h-4 w-4 shrink-0" />
+          Call {site.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

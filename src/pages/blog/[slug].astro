@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlaceholderImage from '../../components/PlaceholderImage.astro';
+import PostCard from '../../components/PostCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { phoneHref, site } from '../../lib/site';
+
+export function getStaticPaths() {
+  return site.blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: (typeof site.blogPosts)[number];
+}
+
+interface PostSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+const { post } = Astro.props;
+const sections = post.content as PostSection[];
+const relatedPosts = site.blogPosts.filter((entry) => entry.slug !== post.slug).slice(0, 2);
+const pageTitle = `${post.title} | ${site.name}`;
+const pageDescription = post.excerpt;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow={post.category}
+    title={post.title}
+    intro={post.excerpt}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: post.title },
+    ]}
+  >
+    <p class="mt-6 text-[15px] text-white/65">By {site.name} &middot; {post.publishedAt}</p>
+  </PageHero>
+
+  <section class="section-pad bg-background">
+    <div class="site-container-narrow">
+      <div class="overflow-hidden">
+        <PlaceholderImage image={post.image} loading="eager" fetchpriority="high" />
+      </div>
+
+      <article class="prose-site mt-12">
+        {
+          sections.map((section) => (
+            <section>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {section.bullets && section.bullets.length > 0 && (
+                <ul>
+                  {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </article>
+
+      <aside class="mt-14 bg-brand p-6 text-white sm:p-8">
+        <p class="eyebrow flex items-center gap-3 text-white/55">
+          <span class="h-px w-8 shrink-0 bg-white/35" aria-hidden="true"></span>
+          Need a hand?
+        </p>
+        <h2 class="mt-4 text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.05] tracking-[-0.025em] text-white">Talk to {site.name} about your {site.trade} job.</h2>
+        <p class="mt-4 max-w-2xl text-body leading-[1.6] text-white/70">
+          Call {site.phone} or send a quote request. We will review the job and explain the next step.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/contact/#quote" class="btn btn-accent">Request a Quote</a>
+          <a href={phoneHref()} class="btn btn-outline-light">Call {site.phone}</a>
+        </div>
+      </aside>
+
+      <div class="mt-8">
+        <a href="/blog/" class="link-arrow group text-[15px]">
+          <svg class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          Back to all guides
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {
+    relatedPosts.length > 0 && (
+      <section class="section-pad bg-surface">
+        <div class="site-container">
+          <SectionHeading
+            eyebrow="More guides"
+            title="Keep reading"
+            intro="More practical answers for customers planning a job."
+          />
+          <div class="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {relatedPosts.map((related) => <PostCard post={related} />)}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</BaseLayout>

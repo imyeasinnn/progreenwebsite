@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import { site } from '../../lib/site';
+
+const pageTitle = `Blog | ${site.name}`;
+const pageDescription = `Read helpful ${site.trade} guides from ${site.name} for customers in ${site.address.city}, ${site.address.state}.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow="Blog"
+    title="Guides and helpful resources"
+    intro={`Practical answers about ${site.trade} work, planning a job and choosing a contractor. New guides are added here.`}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Blog' },
+    ]}
+  />
+
+  <section class="section-pad bg-background" aria-label="Latest posts">
+    <div class="site-container">
+      <div class="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        {site.blogPosts.map((post) => <PostCard post={post} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

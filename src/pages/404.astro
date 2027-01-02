@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { phoneHref, site } from '../lib/site';
+
+const pageTitle = `Page Not Found | ${site.name}`;
+const pageDescription = `The page you asked for could not be found on the ${site.name} website.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} noindex>
+  <PageHero
+    eyebrow="404"
+    title="Page not found"
+    intro="The page you asked for is not here. Check the address, or use one of the links below."
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Page Not Found' },
+    ]}
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="btn btn-accent">Back to Home</a>
+      <a href="/services/" class="btn btn-outline-light">View Services</a>
+      <a href={phoneHref()} class="btn btn-outline-light">Call {site.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section-pad bg-background">
+    <div class="site-container">
+      <div class="max-w-3xl">
+        <h2 class="text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.04] tracking-[-0.03em]">Looking for something specific?</h2>
+        <p class="mt-4 text-body text-ink/75 sm:text-body-lg">
+          These pages may help you find the right place to start:
+        </p>
+        <ul class="mt-8 grid gap-x-10 border-t border-brand/20 sm:grid-cols-2">
+          <li class="border-b border-brand/10">
+            <a href="/service-areas/" class="group flex items-center justify-between gap-3 py-4 text-[18px] font-medium leading-[1.4] text-brand transition-colors duration-200 ease-out hover:text-accent">
+              Service areas
+              <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+          <li class="border-b border-brand/10">
+            <a href="/gallery/" class="group flex items-center justify-between gap-3 py-4 text-[18px] font-medium leading-[1.4] text-brand transition-colors duration-200 ease-out hover:text-accent">
+              Our work
+              <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+          <li class="border-b border-brand/10">
+            <a href="/blog/" class="group flex items-center justify-between gap-3 py-4 text-[18px] font-medium leading-[1.4] text-brand transition-colors duration-200 ease-out hover:text-accent">
+              Blog guides
+              <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+          <li class="border-b border-brand/10">
+            <a href="/contact/" class="group flex items-center justify-between gap-3 py-4 text-[18px] font-medium leading-[1.4] text-brand transition-colors duration-200 ease-out hover:text-accent">
+              Contact us
+              <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+          <li class="border-b border-brand/10">
+            <a href="/reviews/" class="group flex items-center justify-between gap-3 py-4 text-[18px] font-medium leading-[1.4] text-brand transition-colors duration-200 ease-out hover:text-accent">
+              Customer reviews
+              <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+          <li class="border-b border-brand/10">
+            <a href="/sitemap/" class="group flex items-center justify-between gap-3 py-4 text-[18px] font-medium leading-[1.4] text-brand transition-colors duration-200 ease-out hover:text-accent">
+              Sitemap
+              <svg class="h-4 w-4 shrink-0 text-ink/35 transition-transform duration-200 ease-out group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

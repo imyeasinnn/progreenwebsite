@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FaqList from '../../components/FaqList.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlaceholderImage from '../../components/PlaceholderImage.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { addressLine, phoneHref, site, townHref } from '../../lib/site';
+
+export function getStaticPaths() {
+  return site.towns.map((town, index) => ({
+    params: { slug: town.slug },
+    props: { town, index },
+  }));
+}
+
+interface Props {
+  town: (typeof site.towns)[number];
+  index: number;
+}
+
+const { town, index } = Astro.props;
+const nearbyTowns = Array.from(
+  { length: Math.min(4, site.towns.length - 1) },
+  (_, offset) => site.towns[(index + 1 + offset) % site.towns.length],
+);
+
+const pageTitle = `${site.trade} in ${town.name}, ${site.address.state} | ${site.name}`;
+const pageDescription = `${site.trade} services in ${town.name}, ${site.address.state} from ${site.name}. ${town.intro}`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow={`Service area · ${site.address.state}`}
+    title={`${site.trade} in ${town.name}, ${site.address.state}`}
+    intro={town.intro}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas', href: '/service-areas/' },
+      { label: town.name },
+    ]}
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/contact/#quote" class="btn btn-accent">Request a Quote</a>
+      <a href={phoneHref()} class="btn btn-outline-light">Call {site.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section-pad bg-background">
+    <div class="site-container grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <div class="overflow-hidden">
+          <PlaceholderImage image={town.image} loading="eager" fetchpriority="high" />
+        </div>
+
+        <div class="mt-10">
+          <p class="eyebrow flex items-center gap-3">
+            <span class="h-px w-8 shrink-0 bg-brand" aria-hidden="true"></span>
+            Local details
+          </p>
+          <h2 class="mt-4 text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.04] tracking-[-0.03em]">{site.trade} help in {town.name}</h2>
+          <p class="mt-5 text-body text-ink/75 sm:text-body-lg">{town.description}</p>
+        </div>
+
+        {
+          town.landmarks.length > 0 && (
+            <div class="mt-10 border-t border-brand/25 pt-6">
+              <h3 class="text-[24px] leading-[1.1] tracking-[-0.02em]">Local areas and landmarks</h3>
+              <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                {town.landmarks.map((landmark) => (
+                  <li class="border-b border-brand/15 pb-1 text-[15px] leading-[1.5] text-ink/60">{landmark}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        <div class="mt-10 border-t border-brand/25 pt-6">
+          <h3 class="text-[26px] leading-[1.08] tracking-[-0.02em]">What {site.name} can help with in {town.name}</h3>
+          <p class="mt-3 text-body text-ink/70">
+            These are the {site.trade} services available to customers in {town.name}. Choose one to see what is included.
+          </p>
+          <ul class="mt-5 grid gap-x-8 border-t border-brand/10 sm:grid-cols-2">
+            {
+              site.services.map((service) => (
+                <li class="border-b border-brand/10">
+                  <a
+                    href={`/services/${service.slug}/`}
+                    class="group flex items-center justify-between gap-3 py-4 font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.015em] text-brand transition-colors duration-200 ease-out hover:text-accent"
+                  >
+                    <span>{service.name}</span>
+                    <span class="icon-tile icon-tile-xs icon-tile-arrow shrink-0" aria-hidden="true">
+                      <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <aside class="space-y-10 lg:col-span-5">
+        <div class="group bg-brand p-6 text-white sm:p-8">
+          <p class="eyebrow flex items-center gap-3 text-white/55">
+            <span class="h-px w-8 shrink-0 bg-white/35" aria-hidden="true"></span>
+            Next step
+          </p>
+          <div class="mt-4 flex items-center gap-4">
+            <span class="icon-tile icon-tile-dark icon-tile-feature" aria-hidden="true">
+              <Icon name="pin" class="h-6 w-6" />
+            </span>
+            <h2 class="text-[30px] leading-[1.05] tracking-[-0.025em] text-white">Request a quote in {town.name}</h2>
+          </div>
+          <p class="mt-4 text-body leading-[1.6] text-white/70">
+            {site.name} serves {town.name}, {site.address.state} and nearby towns. Tell us what you need and we will explain what happens next.
+          </p>
+          <div class="mt-7 grid gap-3">
+            <a href="/contact/#quote" class="btn btn-accent w-full">
+              Request a Quote
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <a href={phoneHref()} class="btn btn-outline-light w-full">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"></path>
+              </svg>
+              Call {site.phone}
+            </a>
+          </div>
+
+          <dl class="mt-8 space-y-4 border-t border-white/15 pt-6 text-[15px] leading-[1.5]">
+            <div>
+              <dt class="text-white/55">Phone</dt>
+              <dd class="mt-1 font-medium text-white">{site.phone}</dd>
+            </div>
+            <div>
+              <dt class="text-white/55">Address</dt>
+              <dd class="mt-1 font-medium leading-[1.6] text-white">{addressLine}</dd>
+            </div>
+            <div>
+              <dt class="text-white/55">Service area</dt>
+              <dd class="mt-1 font-medium leading-[1.6] text-white">{town.name}, {site.address.state} and nearby towns</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="border-t border-brand/25 pt-6">
+          <h2 class="text-[26px] leading-[1.08] tracking-[-0.02em]">Nearby service areas</h2>
+          <p class="mt-3 text-body text-ink/70">We also serve these nearby towns:</p>
+          <ul class="mt-4 border-t border-brand/10">
+            {
+              nearbyTowns.map((nearby) => (
+                <li class="border-b border-brand/10">
+                  <a
+                    href={townHref(nearby.slug)}
+                    class="group flex items-center justify-between gap-3 py-3.5 font-display text-[20px] font-semibold leading-[1.2] tracking-[-0.015em] text-brand transition-colors duration-200 ease-out hover:text-accent"
+                  >
+                    <span>{nearby.name}</span>
+                    <span class="icon-tile icon-tile-xs icon-tile-arrow shrink-0" aria-hidden="true">
+                      <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a href="/service-areas/" class="link-arrow mt-6 text-[15px]">
+            All service areas
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-pad bg-surface">
+    <div class="site-container">
+      <SectionHeading
+        eyebrow="How it works"
+        title={`How a ${site.trade} job runs in ${town.name}`}
+        intro="Every job follows the same five steps. You approve the scope and price before work starts."
+      />
+      <div class="mt-12">
+        <ProcessSteps />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-background">
+    <div class="site-container grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <div class="lg:col-span-5">
+        <SectionHeading
+          eyebrow="FAQ"
+          title={`${town.name} questions`}
+          intro={`Common questions from customers in ${town.name} and nearby towns.`}
+        />
+        <a href="/contact/#quote" class="btn btn-outline-dark mt-8">Ask us a question</a>
+      </div>
+      <FaqList limit={5} class="lg:col-span-7" />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  intro?: string;
+  crumbs?: Crumb[];
+}
+
+const { title, eyebrow, intro, crumbs = [] } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-white/10 bg-brand text-white">
+  <div class="pointer-events-none absolute -right-24 -top-24 hidden h-80 w-80 rounded-full border border-white/10 lg:block" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-48 right-24 hidden h-80 w-80 rounded-full border border-neon-alt/25 lg:block" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute right-16 top-16 hidden h-2.5 w-2.5 bg-neon lg:block" aria-hidden="true"></div>
+  <div class="site-container relative pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pb-24 lg:pt-12">
+    {
+      crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="mb-8">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white/55">
+            {crumbs.map((crumb, index) => (
+              <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true" class="text-white/25">/</span>}
+                {crumb.href ? (
+                  <a href={crumb.href} class="transition-colors duration-200 ease-out hover:text-neon">{crumb.label}</a>
+                ) : (
+                  <span aria-current="page" class="text-white/85">{crumb.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="max-w-5xl">
+      {
+        eyebrow && (
+          <p class="eyebrow flex items-center gap-3 text-white/60">
+            <span class="h-px w-8 shrink-0 bg-white/40" aria-hidden="true"></span>
+            {eyebrow}
+          </p>
+        )
+      }
+      <h1 class="mt-5 max-w-4xl text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.035em] text-white">{title}</h1>
+      {intro && <p class="mt-6 max-w-2xl text-body text-white/70 sm:text-body-lg">{intro}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

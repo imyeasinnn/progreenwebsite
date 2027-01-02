@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import PlaceholderImage from './PlaceholderImage.astro';
+import { serviceHref, site } from '../lib/site';
+
+interface Props {
+  captions?: boolean;
+  limit?: number;
+}
+
+const { captions = false, limit } = Astro.props;
+const items = typeof limit === 'number' ? site.gallery.slice(0, limit) : site.gallery;
+
+const spans = [
+  'col-span-2 sm:col-span-12 lg:col-span-7',
+  'col-span-1 sm:col-span-6 lg:col-span-5',
+  'col-span-1 sm:col-span-6 lg:col-span-4',
+  'col-span-1 sm:col-span-4 lg:col-span-4',
+  'col-span-1 sm:col-span-4 lg:col-span-4',
+  'col-span-2 sm:col-span-4 lg:col-span-5',
+  'col-span-1 sm:col-span-6 lg:col-span-7',
+  'col-span-1 sm:col-span-6 lg:col-span-4',
+  'col-span-1 sm:col-span-4 lg:col-span-4',
+  'col-span-1 sm:col-span-4 lg:col-span-4',
+  'col-span-2 sm:col-span-4 lg:col-span-8',
+  'col-span-2 sm:col-span-12 lg:col-span-4',
+];
+---
+
+<div class="grid grid-cols-2 items-start gap-4 sm:grid-cols-12 sm:gap-5 lg:gap-6">
+  {
+    items.map((item, index) => {
+      const service = site.services.find((entry) => entry.slug === item.serviceSlug);
+      const href = serviceHref(item.serviceSlug);
+      const image = { src: item.src, alt: item.alt, ratio: item.ratio };
+      return (
+        <div class={spans[index % spans.length]}>
+          {captions ? (
+            <figure class="group">
+              <a href={href} class="group relative block overflow-hidden" aria-label={`View ${service?.name ?? 'service'} service`}>
+                <PlaceholderImage image={image} class="transition-transform duration-300 ease-out group-hover:scale-[1.02]" />
+                <span class="icon-tile icon-tile-sm icon-tile-arrow absolute left-3 top-3 z-10 bg-white" aria-hidden="true">
+                  <Icon name="arrow-up-right" class="h-4 w-4" />
+                </span>
+              </a>
+              <figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-brand/15 py-3">
+                <span class="text-[14px] text-ink/50">Project {String(index + 1).padStart(2, '0')}</span>
+                <a href={href} class="link-arrow text-[15px]">
+                  {service?.name ?? 'View service'}
+                  <Icon name="arrow-right" class="h-4 w-4 shrink-0" />
+                </a>
+              </figcaption>
+            </figure>
+          ) : (
+            <a href={href} class="group relative block overflow-hidden" aria-label={`View project ${index + 1}: ${service?.name ?? 'service'}`}>
+              <PlaceholderImage image={image} class="transition-transform duration-300 ease-out group-hover:scale-[1.02]" />
+              <span class="icon-tile icon-tile-sm icon-tile-arrow absolute left-3 top-3 z-10 bg-white" aria-hidden="true">
+                <Icon name="arrow-up-right" class="h-4 w-4" />
+              </span>
+            </a>
+          )}
+        </div>
+      );
+    })
+  }
+</div>

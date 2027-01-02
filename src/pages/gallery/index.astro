@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import GalleryMosaic from '../../components/GalleryMosaic.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../lib/site';
+
+const pageTitle = `Our Work | ${site.name}`;
+const pageDescription = `View project photos and examples of ${site.trade} work from ${site.name} in ${site.address.city}, ${site.address.state}. Each image box shows the subject and ratio to add.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow="Our work"
+    title={`Our work: ${site.trade} projects in ${site.address.city}`}
+    intro="Projects and finished jobs go here. Each gray box shows the subject and image ratio for the photo to add."
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Our Work' },
+    ]}
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/contact/#quote" class="btn btn-accent">Request a Quote</a>
+      <a href="/services/" class="btn btn-outline-light">View Services</a>
+    </div>
+  </PageHero>
+
+  <section class="section-pad bg-background" aria-label="Project gallery">
+    <div class="site-container">
+      <GalleryMosaic captions />
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { phoneHref, site } from '../../lib/site';
+
+const pageTitle = `${site.trade} Services in ${site.address.city}, ${site.address.state} | ${site.name}`;
+const pageDescription = `See the full list of ${site.trade} services from ${site.name} in ${site.address.city}, ${site.address.state}. Request a quote for ${site.services[0].name}, ${site.services[1].name} and more.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow="Services"
+    title={`${site.trade} services in ${site.address.city}, ${site.address.state}`}
+    intro={`Choose the service that fits your job. Each page explains what is included and how to request a quote from ${site.name}.`}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Services' },
+    ]}
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="/contact/#quote" class="btn btn-accent">Request a Quote</a>
+      <a href={phoneHref()} class="btn btn-outline-light">Call {site.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section-pad bg-background" aria-label="All services">
+    <div class="site-container">
+      <div class="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:gap-x-12">
+        {site.services.map((service, index) => <ServiceCard service={service} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-surface">
+    <div class="site-container">
+      <div class="flex flex-col gap-8 border-b border-brand/15 pb-10 md:flex-row md:items-end md:justify-between">
+        <SectionHeading
+          eyebrow="How it works"
+          title="Five steps from first call to final check"
+          intro="Every job follows the same clear process. You approve the scope and price before work starts."
+        />
+        <a href="/process/" class="btn btn-outline-dark shrink-0">
+          See the full process
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="mt-12">
+        <ProcessSteps />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

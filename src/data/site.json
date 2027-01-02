@@ -1,0 +1,601 @@
+{
+  "name": "[Business Name]",
+  "trade": "[Trade]",
+  "phone": "[Phone]",
+  "email": "[Email]",
+  "address": {
+    "street": "[Address]",
+    "city": "[City]",
+    "state": "[State]",
+    "postalCode": "[ZIP Code]"
+  },
+  "hours": [
+    { "day": "Monday", "hours": "[Opening hours]" },
+    { "day": "Tuesday", "hours": "[Opening hours]" },
+    { "day": "Wednesday", "hours": "[Opening hours]" },
+    { "day": "Thursday", "hours": "[Opening hours]" },
+    { "day": "Friday", "hours": "[Opening hours]" },
+    { "day": "Saturday", "hours": "[Opening hours]" },
+    { "day": "Sunday", "hours": "[Opening hours]" }
+  ],
+  "hoursNote": "[Hours note: add holiday hours, seasonal changes, or after-hours details here.]",
+  "logo": {
+    "src": "",
+    "alt": "[Business Name] logo",
+    "width": 160,
+    "height": 48
+  },
+  "colors": {
+    "primary": "#10233F",
+    "primaryHover": "#0A192D",
+    "accent": "#C2500A",
+    "accentHover": "#A84308",
+    "neon": "#D8FF3E",
+    "neonAlt": "#53F5D2",
+    "onPrimary": "#FFFFFF",
+    "onAccent": "#FFFFFF",
+    "background": "#FFFFFF",
+    "surface": "#F4F6F8",
+    "ink": "#1B2430",
+    "muted": "#5C6672",
+    "line": "#D9DEE5"
+  },
+  "fonts": {
+    "display": "Bricolage Grotesque",
+    "body": "Instrument Sans"
+  },
+  "seo": {
+    "titleTemplate": "%s | [Business Name]",
+    "defaultTitle": "[Business Name]: [Trade] in [City], [State]",
+    "description": "[Trade] services in [City], [State]. Call [Phone] or request a quote from [Business Name]."
+  },
+  "hero": {
+    "summary": "[Trade] services for homes and businesses in [City], [State]. Call [Phone] to request a quote.",
+    "image": {
+      "src": "",
+      "alt": "Hero image: [Trade] work in [City], [State]",
+      "ratio": "4:5"
+    }
+  },
+  "about": {
+    "intro": "[About [Business Name]: add a short introduction to the business, the work it does, and who it serves.]",
+    "blocks": [
+      {
+        "id": "about",
+        "eyebrow": "About",
+        "title": "About [Business Name]",
+        "text": "[Text about [Business Name]: who you are, how you work, and what customers can expect.]",
+        "image": {
+          "src": "",
+          "alt": "Team or owner photo at [Business Name]",
+          "ratio": "4:3"
+        }
+      },
+      {
+        "id": "where-we-work",
+        "eyebrow": "Where We Work",
+        "title": "Serving [City] and nearby towns",
+        "text": "[Text about where you work: the towns you serve, how far you travel, and what local customers should know.]",
+        "image": {
+          "src": "",
+          "alt": "Service area or work vehicle photo in [City]",
+          "ratio": "4:3"
+        }
+      },
+      {
+        "id": "what-we-do",
+        "eyebrow": "What We Do",
+        "title": "[Trade] services done with care",
+        "text": "[Text about what you do: the services you offer, the types of projects you take on, and how you help customers.]",
+        "image": {
+          "src": "",
+          "alt": "[Trade] work in progress photo",
+          "ratio": "4:3"
+        }
+      }
+    ]
+  },
+  "services": [
+    {
+      "slug": "service-1",
+      "name": "[Service 1]",
+      "summary": "[Short summary of Service 1. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 1: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 1] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 1 detail 1]",
+        "[Service 1 detail 2]",
+        "[Service 1 detail 3]",
+        "[Service 1 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-2",
+      "name": "[Service 2]",
+      "summary": "[Short summary of Service 2. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 2: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 2] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 2 detail 1]",
+        "[Service 2 detail 2]",
+        "[Service 2 detail 3]",
+        "[Service 2 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-3",
+      "name": "[Service 3]",
+      "summary": "[Short summary of Service 3. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 3: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 3] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 3 detail 1]",
+        "[Service 3 detail 2]",
+        "[Service 3 detail 3]",
+        "[Service 3 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-4",
+      "name": "[Service 4]",
+      "summary": "[Short summary of Service 4. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 4: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 4] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 4 detail 1]",
+        "[Service 4 detail 2]",
+        "[Service 4 detail 3]",
+        "[Service 4 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-5",
+      "name": "[Service 5]",
+      "summary": "[Short summary of Service 5. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 5: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 5] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 5 detail 1]",
+        "[Service 5 detail 2]",
+        "[Service 5 detail 3]",
+        "[Service 5 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-6",
+      "name": "[Service 6]",
+      "summary": "[Short summary of Service 6. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 6: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 6] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 6 detail 1]",
+        "[Service 6 detail 2]",
+        "[Service 6 detail 3]",
+        "[Service 6 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-7",
+      "name": "[Service 7]",
+      "summary": "[Short summary of Service 7. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 7: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 7] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 7 detail 1]",
+        "[Service 7 detail 2]",
+        "[Service 7 detail 3]",
+        "[Service 7 detail 4]"
+      ]
+    },
+    {
+      "slug": "service-8",
+      "name": "[Service 8]",
+      "summary": "[Short summary of Service 8. Add the main problem it solves and the result.]",
+      "description": "[Full description of Service 8: what the service includes, who it is for, and when to call [Business Name].]",
+      "image": {
+        "src": "",
+        "alt": "[Service 8] work photo",
+        "ratio": "4:3"
+      },
+      "includes": [
+        "[Service 8 detail 1]",
+        "[Service 8 detail 2]",
+        "[Service 8 detail 3]",
+        "[Service 8 detail 4]"
+      ]
+    }
+  ],
+  "gallery": [
+    { "src": "", "alt": "[Trade] project photo: [Service 1] work detail", "ratio": "4:3", "serviceSlug": "service-1" },
+    { "src": "", "alt": "[Trade] project photo: [Service 2] work detail", "ratio": "4:3", "serviceSlug": "service-2" },
+    { "src": "", "alt": "[Trade] project photo: [Service 3] work detail", "ratio": "4:3", "serviceSlug": "service-3" },
+    { "src": "", "alt": "[Trade] project photo: [Service 4] work detail", "ratio": "4:3", "serviceSlug": "service-4" },
+    { "src": "", "alt": "[Trade] project photo: [Service 5] work detail", "ratio": "4:3", "serviceSlug": "service-5" },
+    { "src": "", "alt": "[Trade] project photo: [Service 6] work detail", "ratio": "4:3", "serviceSlug": "service-6" },
+    { "src": "", "alt": "[Trade] project photo: [Service 7] work detail", "ratio": "4:3", "serviceSlug": "service-7" },
+    { "src": "", "alt": "[Trade] project photo: [Service 8] work detail", "ratio": "4:3", "serviceSlug": "service-8" },
+    { "src": "", "alt": "[Trade] project photo: before and after, [Service 1]", "ratio": "4:3", "serviceSlug": "service-1" },
+    { "src": "", "alt": "[Trade] project photo: finished job, [Service 2]", "ratio": "4:3", "serviceSlug": "service-2" },
+    { "src": "", "alt": "[Trade] project photo: close-up detail, [Service 3]", "ratio": "4:3", "serviceSlug": "service-3" },
+    { "src": "", "alt": "[Trade] project photo: on-site work, [Service 4]", "ratio": "4:3", "serviceSlug": "service-4" }
+  ],
+  "towns": [
+    {
+      "slug": "town-1",
+      "name": "[Town 1]",
+      "intro": "[Short local introduction for Town 1: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 1: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 1]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-2",
+      "name": "[Town 2]",
+      "intro": "[Short local introduction for Town 2: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 2: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 2]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-3",
+      "name": "[Town 3]",
+      "intro": "[Short local introduction for Town 3: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 3: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 3]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-4",
+      "name": "[Town 4]",
+      "intro": "[Short local introduction for Town 4: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 4: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 4]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-5",
+      "name": "[Town 5]",
+      "intro": "[Short local introduction for Town 5: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 5: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 5]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-6",
+      "name": "[Town 6]",
+      "intro": "[Short local introduction for Town 6: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 6: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 6]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-7",
+      "name": "[Town 7]",
+      "intro": "[Short local introduction for Town 7: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 7: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 7]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-8",
+      "name": "[Town 8]",
+      "intro": "[Short local introduction for Town 8: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 8: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 8]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-9",
+      "name": "[Town 9]",
+      "intro": "[Short local introduction for Town 9: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 9: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 9]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-10",
+      "name": "[Town 10]",
+      "intro": "[Short local introduction for Town 10: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 10: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 10]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-11",
+      "name": "[Town 11]",
+      "intro": "[Short local introduction for Town 11: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 11: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 11]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-12",
+      "name": "[Town 12]",
+      "intro": "[Short local introduction for Town 12: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 12: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 12]",
+        "ratio": "3:2"
+      }
+    },
+    {
+      "slug": "town-13",
+      "name": "[Town 13]",
+      "intro": "[Short local introduction for Town 13: how [Business Name] serves customers there.]",
+      "description": "[Longer local text for Town 13: add neighborhoods, roads, property types, or common [Trade] jobs here.]",
+      "landmarks": ["[Local landmark 1]", "[Local landmark 2]"],
+      "image": {
+        "src": "",
+        "alt": "Local photo for [Town 13]",
+        "ratio": "3:2"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "title": "Tell Us What You Need",
+      "description": "Call [Phone] or send a quote request. Describe the job, the location and what you want to happen."
+    },
+    {
+      "title": "Get a Clear Plan",
+      "description": "We review the details, ask questions and explain the options for your [Trade] job."
+    },
+    {
+      "title": "Approve Your Quote",
+      "description": "You get the scope and price in writing before work starts. Nothing begins until you say yes."
+    },
+    {
+      "title": "We Do the Work",
+      "description": "The work is done to the agreed scope. We keep you updated if anything changes."
+    },
+    {
+      "title": "Final Walkthrough",
+      "description": "We review the finished work with you, answer your questions and confirm the job is complete."
+    }
+  ],
+  "processNote": "[Process note: add details about scheduling, deposits, cleanup or work guarantees here.]",
+  "faqs": [
+    {
+      "question": "Where is [Business Name] located?",
+      "answer": "[Business Name] is at [Address], [City], [State]. Call [Phone] before you visit so we can tell you the best time to arrive."
+    },
+    {
+      "question": "What areas do you serve?",
+      "answer": "We serve [City], [State] and nearby towns, including [Town 1], [Town 2] and [Town 3]. Ask us if you are not sure whether we cover your address."
+    },
+    {
+      "question": "How do I request a quote?",
+      "answer": "Call [Phone] or send the short form on this page. Tell us what you need, where the job is, and the best way to reach you."
+    },
+    {
+      "question": "What [Trade] services do you offer?",
+      "answer": "Our services include [Service 1], [Service 2] and [Service 3]. See the Services page for the full list."
+    },
+    {
+      "question": "How does your quote process work?",
+      "answer": "We review the job first, then give you the scope and price before work starts. You approve the quote before we begin."
+    },
+    {
+      "question": "Do you provide written quotes?",
+      "answer": "Yes. Your quote sets out the agreed scope and price. Ask us to explain any item before you approve it."
+    },
+    {
+      "question": "What should I do before your visit?",
+      "answer": "Please clear access to the work area, secure pets and remove valuables from the space. Tell us about anything that may affect the job."
+    },
+    {
+      "question": "How long will the work take?",
+      "answer": "The timeline depends on the scope of work and the materials needed. We give you an expected start date and duration with your quote."
+    },
+    {
+      "question": "What if the job changes after work starts?",
+      "answer": "We contact you before doing any extra work. The change and its price must be agreed before we continue."
+    },
+    {
+      "question": "How do I leave a review?",
+      "answer": "Use the 'Leave a review' link on the Reviews page. You can also email [Email] and tell us about your experience."
+    }
+  ],
+  "reviews": [
+    {
+      "text": "[Review Text]",
+      "author": "[Customer Name]",
+      "location": "[Town 1]",
+      "rating": null,
+      "source": "[Review source]",
+      "sourceUrl": "",
+      "date": "[Review date]"
+    },
+    {
+      "text": "[Review Text]",
+      "author": "[Customer Name]",
+      "location": "[Town 2]",
+      "rating": null,
+      "source": "[Review source]",
+      "sourceUrl": "",
+      "date": "[Review date]"
+    },
+    {
+      "text": "[Review Text]",
+      "author": "[Customer Name]",
+      "location": "[Town 3]",
+      "rating": null,
+      "source": "[Review source]",
+      "sourceUrl": "",
+      "date": "[Review date]"
+    }
+  ],
+  "socialLinks": {
+    "google": "",
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "linkedin": ""
+  },
+  "form": {
+    "intro": "[Short form intro: tell customers what to share and what happens next.]",
+    "note": "[Form note: explain how you use the customer's details.]",
+    "successMessage": "Form check passed. This blank template does not send messages yet. Call [Phone] or email [Email] to reach [Business Name]."
+  },
+  "localInfo": {
+    "whereWeAre": "[Local info: describe where [Business Name] is, nearby roads or landmarks, and how customers find you.]",
+    "whenYouCall": "[Local info: explain what happens when a customer calls [Phone], from the first questions to booking a visit.]",
+    "commonProblems": [
+      "[Common [Trade] problem 1]",
+      "[Common [Trade] problem 2]",
+      "[Common [Trade] problem 3]",
+      "[Common [Trade] problem 4]"
+    ],
+    "seasonalJobs": [
+      "[Seasonal [Trade] job 1]",
+      "[Seasonal [Trade] job 2]",
+      "[Seasonal [Trade] job 3]"
+    ],
+    "urgentNote": "[Urgent jobs note: explain how to report an urgent problem and what customers should do while they wait.]"
+  },
+  "blogPosts": [
+    {
+      "slug": "blog-post-1",
+      "title": "[Blog Post 1 Title]",
+      "category": "[Category]",
+      "excerpt": "[Short summary of blog post 1. Tell readers what question it answers.]",
+      "publishedAt": "[Post 1 date]",
+      "image": {
+        "src": "",
+        "alt": "Cover image for blog post 1",
+        "ratio": "16:9"
+      },
+      "content": [
+        {
+          "heading": "[Section 1 heading]",
+          "paragraphs": ["[Body text for blog post 1, section 1.]"]
+        },
+        {
+          "heading": "[Section 2 heading]",
+          "paragraphs": ["[Body text for blog post 1, section 2.]"],
+          "bullets": ["[Point 1]", "[Point 2]", "[Point 3]"]
+        }
+      ]
+    },
+    {
+      "slug": "blog-post-2",
+      "title": "[Blog Post 2 Title]",
+      "category": "[Category]",
+      "excerpt": "[Short summary of blog post 2. Tell readers what question it answers.]",
+      "publishedAt": "[Post 2 date]",
+      "image": {
+        "src": "",
+        "alt": "Cover image for blog post 2",
+        "ratio": "16:9"
+      },
+      "content": [
+        {
+          "heading": "[Section 1 heading]",
+          "paragraphs": ["[Body text for blog post 2, section 1.]"]
+        },
+        {
+          "heading": "[Section 2 heading]",
+          "paragraphs": ["[Body text for blog post 2, section 2.]"],
+          "bullets": ["[Point 1]", "[Point 2]", "[Point 3]"]
+        }
+      ]
+    },
+    {
+      "slug": "blog-post-3",
+      "title": "[Blog Post 3 Title]",
+      "category": "[Category]",
+      "excerpt": "[Short summary of blog post 3. Tell readers what question it answers.]",
+      "publishedAt": "[Post 3 date]",
+      "image": {
+        "src": "",
+        "alt": "Cover image for blog post 3",
+        "ratio": "16:9"
+      },
+      "content": [
+        {
+          "heading": "[Section 1 heading]",
+          "paragraphs": ["[Body text for blog post 3, section 1.]"]
+        },
+        {
+          "heading": "[Section 2 heading]",
+          "paragraphs": ["[Body text for blog post 3, section 2.]"],
+          "bullets": ["[Point 1]", "[Point 2]", "[Point 3]"]
+        }
+      ]
+    }
+  ]
+}

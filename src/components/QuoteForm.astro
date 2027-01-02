@@ -1,0 +1,244 @@
+---
+import Icon from './Icon.astro';
+import { fillBusinessPlaceholders, site } from '../lib/site';
+
+interface Props {
+  id: string;
+  heading?: string;
+  variant?: 'compact' | 'full';
+  class?: string;
+}
+
+const { id, heading = 'Request a quote', variant = 'full', class: className = '' } = Astro.props;
+const full = variant === 'full';
+---
+
+<section
+  class:list={[
+    'border border-brand/15 border-t-[4px] border-t-neon bg-white p-6 text-ink sm:p-8',
+    className,
+  ]}
+  aria-labelledby={`${id}-heading`}
+>
+  <p class="eyebrow flex items-center gap-3 text-ink/60">
+    <span class="h-px w-8 shrink-0 bg-brand" aria-hidden="true"></span>
+    Request a quote
+  </p>
+  <h2 id={`${id}-heading`} class="mt-3 text-[30px] leading-[1.05] tracking-[-0.03em] sm:text-[34px]">{heading}</h2>
+  <p class="mt-3 text-body leading-[1.6] text-ink/70">{site.form.intro}</p>
+
+  <form class="mt-7 space-y-5" data-quote-form data-success-message={fillBusinessPlaceholders(site.form.successMessage)} novalidate>
+    <div class="hidden" aria-hidden="true">
+      <label for={`${id}-company`}>Company</label>
+      <input id={`${id}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for={`${id}-name`} class="field-label">
+          Name <span class="text-brand" aria-hidden="true">*</span>
+        </label>
+        <input
+          id={`${id}-name`}
+          name="name"
+          type="text"
+          class="field-input"
+          autocomplete="name"
+          placeholder="[Your name]"
+          required
+          aria-describedby={`${id}-name-error`}
+          data-error-required="Enter your name."
+        />
+        <p id={`${id}-name-error`} class="field-error hidden"></p>
+      </div>
+
+      <div>
+        <label for={`${id}-phone`} class="field-label">
+          Phone <span class="text-brand" aria-hidden="true">*</span>
+        </label>
+        <input
+          id={`${id}-phone`}
+          name="phone"
+          type="tel"
+          class="field-input"
+          inputmode="tel"
+          autocomplete="tel"
+          placeholder="[Your phone]"
+          pattern="[0-9+\(\)\s.\-]{7,}"
+          required
+          aria-describedby={`${id}-phone-error`}
+          data-error-required="Enter your phone number."
+          data-error-pattern="Enter a phone number with at least 7 digits."
+        />
+        <p id={`${id}-phone-error`} class="field-error hidden"></p>
+      </div>
+    </div>
+
+    {
+      full && (
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for={`${id}-email`} class="field-label">
+              Email <span class="font-normal text-ink/55">(optional)</span>
+            </label>
+            <input
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              class="field-input"
+              autocomplete="email"
+              placeholder="[Your email]"
+              aria-describedby={`${id}-email-error`}
+              data-error-type="Enter an email address like name@example.com."
+            />
+            <p id={`${id}-email-error`} class="field-error hidden"></p>
+          </div>
+
+          <div>
+            <label for={`${id}-town`} class="field-label">
+              Town <span class="font-normal text-ink/55">(optional)</span>
+            </label>
+            <select id={`${id}-town`} name="town" class="field-input" aria-describedby={`${id}-town-error`}>
+              <option value="">Select a town</option>
+              {site.towns.map((town) => <option value={town.name}>{town.name}</option>)}
+              <option value="Other">Other / not listed</option>
+            </select>
+            <p id={`${id}-town-error`} class="field-error hidden"></p>
+          </div>
+        </div>
+      )
+    }
+
+    <div>
+      <label for={`${id}-service`} class="field-label">
+        Service <span class="text-brand" aria-hidden="true">*</span>
+      </label>
+      <select
+        id={`${id}-service`}
+        name="service"
+        class="field-input"
+        required
+        aria-describedby={`${id}-service-error`}
+        data-error-required="Choose a service."
+      >
+        <option value="">Select a service</option>
+        {site.services.map((service) => <option value={service.name}>{service.name}</option>)}
+        <option value="Other">Not sure / something else</option>
+      </select>
+      <p id={`${id}-service-error`} class="field-error hidden"></p>
+    </div>
+
+    {
+      full && (
+        <div>
+          <label for={`${id}-message`} class="field-label">
+            Job details <span class="text-brand" aria-hidden="true">*</span>
+          </label>
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            class="field-input min-h-28 resize-y"
+            rows="4"
+            placeholder="[Tell us what you need, where the job is, and when you would like it done.]"
+            required
+            aria-describedby={`${id}-message-error`}
+            data-error-required="Tell us a little about the job."
+          ></textarea>
+          <p id={`${id}-message-error`} class="field-error hidden"></p>
+        </div>
+      )
+    }
+
+    <button type="submit" class="btn btn-accent group w-full">
+      Send my request
+      <Icon name="arrow-right" class="btn-icon h-4 w-4" />
+    </button>
+
+    <p
+      class="hidden rounded-[2px] border border-emerald-300 bg-emerald-50 px-4 py-3 text-[15px] leading-[1.55] text-emerald-950 focus:outline-none"
+      role="status"
+      aria-live="polite"
+      tabindex="-1"
+      data-form-status
+    ></p>
+
+    <p class="text-[14px] leading-[1.55] text-ink/55">{site.form.note}</p>
+  </form>
+</section>
+
+<script>
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  document.querySelectorAll<HTMLFormElement>('[data-quote-form]').forEach((form) => {
+    const fields = Array.from(
+      form.querySelectorAll<Field>('input:not([type="hidden"]):not([name="company"]), select, textarea'),
+    );
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+
+    const errorElement = (field: Field) => form.querySelector<HTMLElement>(`#${field.id}-error`);
+
+    const validateField = (field: Field): boolean => {
+      let message = '';
+
+      if (field.validity.valueMissing) {
+        message = field.dataset.errorRequired ?? 'Please fill in this field.';
+      } else if (field.validity.typeMismatch) {
+        message = field.dataset.errorType ?? 'Check the format of this field.';
+      } else if (field.validity.patternMismatch) {
+        message = field.dataset.errorPattern ?? 'Check the format of this field.';
+      }
+
+      field.setAttribute('aria-invalid', message ? 'true' : 'false');
+      const error = errorElement(field);
+      if (error) {
+        error.textContent = message;
+        error.classList.toggle('hidden', !message);
+      }
+      return !message;
+    };
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => {
+        if (field.value.trim() !== '') validateField(field);
+      });
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+      field.addEventListener('change', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      let firstInvalid: Field | null = null;
+      for (const field of fields) {
+        const isValid = validateField(field);
+        if (!isValid && !firstInvalid) firstInvalid = field;
+      }
+
+      if (firstInvalid) {
+        status?.classList.add('hidden');
+        firstInvalid.focus();
+        return;
+      }
+
+      if (status) {
+        status.textContent = form.dataset.successMessage ?? '';
+        status.classList.remove('hidden');
+        status.focus();
+      }
+
+      form.reset();
+      fields.forEach((field) => {
+        field.setAttribute('aria-invalid', 'false');
+        const error = errorElement(field);
+        if (error) {
+          error.textContent = '';
+          error.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

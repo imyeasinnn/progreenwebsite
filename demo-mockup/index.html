@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Industry Demo Mockup | Your Business Name</title>
+  <meta name="description" content="Demo mockup website template for any industry. Replace placeholder content with your details." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --card: #16203a;
+      --border: rgba(255,255,255,0.08);
+      --text: #e8ecf4;
+      --muted: #9aa6bf;
+      --accent: #2dd4bf;
+      --accent-2: #f59e0b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11,18,32,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+    .brand .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--accent); color: #04201d; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; }
+    .menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+
+    /* Hero */
+    .hero { padding: 90px 0 70px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto; height: 60%;
+      background: radial-gradient(circle at 30% 40%, rgba(45,212,191,0.18), transparent 60%),
+                  radial-gradient(circle at 70% 20%, rgba(245,158,11,0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; position: relative; }
+    .eyebrow { display: inline-block; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 16px; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.1; font-weight: 800; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 560px; margin-bottom: 26px; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s ease, opacity .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #04201d; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
+    .hero-card {
+      background: linear-gradient(135deg, var(--card), var(--bg-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      min-height: 320px;
+      display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    }
+    .hero-card .placeholder { height: 180px; border-radius: 10px; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 12px, rgba(255,255,255,0.02) 12px 24px); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 70px 0; }
+    .section-head { margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); max-width: 640px; }
+
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: border-color .2s, transform .2s; }
+    .card:hover { border-color: rgba(45,212,191,0.4); transform: translateY(-3px); }
+    .card .icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(45,212,191,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--accent); font-size: 1.3rem; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .about .img { height: 300px; border-radius: var(--radius); background: repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 12px, rgba(255,255,255,0.02) 12px 24px); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .gallery .tile { aspect-ratio: 1; border-radius: 10px; background: repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 12px, rgba(255,255,255,0.02) 12px 24px); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.8rem; }
+
+    /* Packages */
+    .packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .pkg { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; text-align: center; }
+    .pkg.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 12px 40px rgba(45,212,191,0.12); }
+    .pkg h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    .pkg .price { font-size: 2rem; font-weight: 800; margin: 12px 0; color: var(--accent); }
+    .pkg .price small { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+    .pkg ul { list-style: none; margin: 16px 0 22px; color: var(--muted); font-size: 0.92rem; }
+    .pkg ul li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .pkg .blank { color: var(--muted); font-style: italic; font-size: 0.9rem; }
+    .pkg .btn { width: 100%; justify-content: center; }
+
+    /* Testimonials */
+    .testi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .testi .q { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .testi .q p { color: var(--muted); font-style: italic; margin-bottom: 12px; }
+    .testi .who { font-weight: 700; font-size: 0.9rem; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .contact form { display: flex; flex-direction: column; gap: 12px; }
+    .contact input, .contact textarea {
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+      padding: 12px 14px; border-radius: 10px; font: inherit; outline: none;
+    }
+    .contact input:focus, .contact textarea:focus { border-color: var(--accent); }
+    .contact textarea { min-height: 120px; resize: vertical; }
+    .contact .info { color: var(--muted); }
+    .contact .info h3 { color: var(--text); margin-bottom: 8px; }
+    .contact .info p { margin-bottom: 10px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 34px 0; color: var(--muted); font-size: 0.9rem; }
+    .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid, .about, .contact { grid-template-columns: 1fr; }
+      .services, .packages, .testi { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .menu-btn { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Your Brand</div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Get a Quote</a>
+      <button class="menu-btn" aria-label="Menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Demo Mockup &bull; Your Industry</span>
+          <h1>Headline that sells your main service to the right customer</h1>
+          <p>This is a demo mockup template. Replace this text, images and details with your own content. All sections below are placeholders you can fill in later.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#contact">Get Started</a>
+            <a class="btn btn-ghost" href="#services">Our Services</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="placeholder">Hero image / video placeholder</div>
+          <div style="color: var(--muted); font-size: 0.9rem;">Add your hero media here. Details to be added later.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Services</h2>
+          <p>Short intro about what you offer. Replace with your real services.</p>
+        </div>
+        <div class="services">
+          <div class="card"><div class="icon">&#9881;</div><h3>Service One</h3><p>Brief description of service one. Details to be added later.</p></div>
+          <div class="card"><div class="icon">&#9733;</div><h3>Service Two</h3><p>Brief description of service two. Details to be added later.</p></div>
+          <div class="card"><div class="icon">&#10003;</div><h3>Service Three</h3><p>Brief description of service three. Details to be added later.</p></div>
+          <div class="card"><div class="icon">&#9679;</div><h3>Service Four</h3><p>Brief description of service four. Details to be added later.</p></div>
+          <div class="card"><div class="icon">&#9670;</div><h3>Service Five</h3><p>Brief description of service five. Details to be added later.</p></div>
+          <div class="card"><div class="icon">&#9650;</div><h3>Service Six</h3><p>Brief description of service six. Details to be added later.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about">
+        <div class="img">About image placeholder</div>
+        <div>
+          <div class="section-head">
+            <h2>About Us</h2>
+            <p>Tell your story here. Who you are, what you do, and why customers should trust you. Details to be added later.</p>
+          </div>
+          <p style="color: var(--muted); margin-bottom: 14px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#contact">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Gallery / Portfolio</h2>
+          <p>Showcase your work. Replace placeholders with real photos.</p>
+        </div>
+        <div class="gallery">
+          <div class="tile">Image 1</div>
+          <div class="tile">Image 2</div>
+          <div class="tile">Image 3</div>
+          <div class="tile">Image 4</div>
+          <div class="tile">Image 5</div>
+          <div class="tile">Image 6</div>
+          <div class="tile">Image 7</div>
+          <div class="tile">Image 8</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <h2>Packages</h2>
+          <p>Pricing and packages are left blank. Fill in details later.</p>
+        </div>
+        <div class="packages">
+          <div class="pkg">
+            <h3>Starter</h3>
+            <div class="price"><small>from</small> $--</div>
+            <p class="blank">Price &amp; inclusions to be added</p>
+            <ul>
+              <li>Feature one</li>
+              <li>Feature two</li>
+              <li>Feature three</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact">Choose</a>
+          </div>
+          <div class="pkg featured">
+            <h3>Professional</h3>
+            <div class="price"><small>from</small> $--</div>
+            <p class="blank">Price &amp; inclusions to be added</p>
+            <ul>
+              <li>Feature one</li>
+              <li>Feature two</li>
+              <li>Feature three</li>
+              <li>Feature four</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Choose</a>
+          </div>
+          <div class="pkg">
+            <h3>Premium</h3>
+            <div class="price"><small>from</small> $--</div>
+            <p class="blank">Price &amp; inclusions to be added</p>
+            <ul>
+              <li>Feature one</li>
+              <li>Feature two</li>
+              <li>Feature three</li>
+              <li>Feature four</li>
+              <li>Feature five</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact">Choose</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Customers Say</h2>
+          <p>Replace with real testimonials.</p>
+        </div>
+        <div class="testi">
+          <div class="q"><p>"Placeholder testimonial text. Add real customer feedback here."</p><div class="who">Customer Name</div></div>
+          <div class="q"><p>"Placeholder testimonial text. Add real customer feedback here."</p><div class="who">Customer Name</div></div>
+          <div class="q"><p>"Placeholder testimonial text. Add real customer feedback here."</p><div class="who">Customer Name</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact">
+        <div class="info">
+          <div class="section-head">
+            <h2>Contact Us</h2>
+            <p>Get in touch. Details to be added later.</p>
+          </div>
+          <h3>Address</h3>
+          <p>Your street address, City, State, ZIP</p>
+          <h3>Phone</h3>
+          <p>(000) 000-0000</p>
+          <h3>Email</h3>
+          <p>hello@yourbrand.com</p>
+          <h3>Hours</h3>
+          <p>Mon&ndash;Fri 9:00 AM &ndash; 6:00 PM</p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Form submitted (demo).');">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <input type="tel" placeholder="Your phone" />
+          <textarea placeholder="How can we help?"></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>&copy; <span id="y"></span> Your Brand. All rights reserved.</div>
+      <div>Demo mockup template &bull; Details to be added later</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

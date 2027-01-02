@@ -1,0 +1,49 @@
+---
+interface ImageData {
+  src: string;
+  alt: string;
+  ratio: string;
+}
+
+interface Props {
+  image: ImageData;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const { image, class: className = '', loading = 'lazy', fetchpriority = 'auto' } = Astro.props;
+const ratioStyle = image.ratio.replace(':', ' / ');
+---
+
+{
+  image.src ? (
+    <img
+      src={image.src}
+      alt={image.alt}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      class:list={['block w-full object-cover', className]}
+      style={`aspect-ratio: ${ratioStyle}`}
+    />
+  ) : (
+    <div
+      class:list={[
+        'relative flex w-full flex-col justify-end overflow-hidden border border-brand/10 bg-[#DDE1E5] p-3 text-left text-ink sm:p-5',
+        className,
+      ]}
+      style={`aspect-ratio: ${ratioStyle}`}
+      role="img"
+      aria-label={`${image.alt}. Image placeholder, ${image.ratio} ratio.`}
+    >
+      <span class="absolute left-4 top-4 hidden h-3 w-3 border-l border-t border-brand/30 sm:block" aria-hidden="true"></span>
+      <span class="absolute bottom-4 right-4 hidden h-3 w-3 border-b border-r border-brand/30 sm:block" aria-hidden="true"></span>
+      <span class="absolute right-2 top-2 inline-flex items-center border border-brand/25 bg-white/70 px-1.5 py-0.5 text-[11px] font-medium leading-none text-ink/75 sm:right-4 sm:top-4 sm:px-2 sm:py-1 sm:text-[12px]">
+        {image.ratio}
+      </span>
+      <span class="relative max-w-[30ch] pr-5 text-[12px] font-medium leading-[1.4] text-ink/80 sm:pr-0 sm:text-[15px] sm:leading-[1.45]">
+        {image.alt}
+      </span>
+    </div>
+  )
+}

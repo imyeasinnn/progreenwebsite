@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { addressLine, mailHref, phoneHref, site } from '../../lib/site';
+
+const pageTitle = `Terms of Service | ${site.name}`;
+const pageDescription = `Terms of service for the ${site.name} website, covering use of the site, quotes and pricing, disclaimers and contact details.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <PageHero
+    eyebrow="Legal"
+    title="Terms of Service"
+    intro={`The rules for using the ${site.name} website.`}
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Terms of Service' },
+    ]}
+  />
+
+  <section class="section-pad bg-background">
+    <div class="site-container-narrow">
+      <div class="prose-site">
+        <p class="!mt-0 text-[15px] text-ink/55">Last updated: [Last updated date]</p>
+
+        <div class="mt-6 border-l-2 border-brand bg-surface px-5 py-4 text-[15px] leading-[1.6] text-ink/70 sm:px-6 sm:py-5">
+          Template note: these terms are a general starting point for a local trade website. Review them with a qualified professional before launch.
+        </div>
+
+        <p>
+          These Terms of Service ("Terms") govern your use of the website operated by <strong>{site.name}</strong>. By using this site, you agree to these Terms. If you do not agree, please do not use the site.
+        </p>
+
+        <h2>Use of the site</h2>
+        <ul>
+          <li>Use this site only for lawful purposes.</li>
+          <li>Do not send false or misleading information through any form.</li>
+          <li>Do not try to disrupt the site, gain unauthorized access or scrape content without written permission.</li>
+        </ul>
+
+        <h2>Quotes and pricing</h2>
+        <p>
+          Information on this site is general and is not a binding quote. A quote becomes binding only when we confirm it in writing and you accept it. Final pricing may change after we review the job on site, especially if the scope, materials or conditions are different from what was described. The written quote and any approved change control the work.
+        </p>
+
+        <h2>Form submissions</h2>
+        <p>
+          When you send a form or email, you ask us to contact you about your request. A form submission does not create a contract for work. Do not send sensitive information such as payment details through the form.
+        </p>
+
+        <h2>Intellectual property</h2>
+        <p>
+          The content, design and branding on this site belong to {site.name} or its licensors, unless noted otherwise. You may not copy, reproduce or redistribute the content without written permission. Replace all placeholder text and placeholder images with content you own or have permission to use before launch.
+        </p>
+
+        <h2>Third-party links</h2>
+        <p>
+          Links to third-party sites, maps or review pages are provided for convenience. We do not control those sites and are not responsible for their content, availability or privacy practices.
+        </p>
+
+        <h2>Disclaimers</h2>
+        <p>
+          This site is provided "as is" and "as available". To the fullest extent allowed by law, we disclaim all warranties, express or implied, including warranties of fitness for a particular purpose and non-infringement. We do not promise that the site will be error-free or always available.
+        </p>
+
+        <h2>Limitation of liability</h2>
+        <p>
+          To the fullest extent allowed by law, {site.name} is not liable for indirect, incidental, special or consequential damages that come from your use of this site. Nothing in these Terms limits rights that cannot be limited under applicable law.
+        </p>
+
+        <h2>Governing law</h2>
+        <p>
+          These Terms are governed by the laws of the State of [State], without regard to conflict-of-law rules. Any dispute will be handled by the courts with proper authority in that location, unless the law says otherwise.
+        </p>
+
+        <h2>Changes to these Terms</h2>
+        <p>
+          We may update these Terms from time to time. The "Last updated" date at the top shows the latest revision. If you keep using the site after a change, you accept the updated Terms.
+        </p>
+
+        <h2>Contact</h2>
+        <p>Questions about these Terms can go to:</p>
+        <ul>
+          <li><strong>{site.name}</strong></li>
+          <li>{addressLine}</li>
+          <li>Phone: <a href={phoneHref()}>{site.phone}</a></li>
+          <li>Email: <a href={mailHref()}>{site.email}</a></li>
+        </ul>
+
+        <p>See also our <a href="/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

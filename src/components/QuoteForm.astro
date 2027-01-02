@@ -9,160 +9,121 @@ interface Props {
   class?: string;
 }
 
-const { id, heading = 'Request a quote', variant = 'full', class: className = '' } = Astro.props;
+const { id, heading = 'Get a Free Quote', variant = 'full', class: className = '' } = Astro.props;
 const full = variant === 'full';
 ---
 
 <section
   class:list={[
-    'border border-brand/15 border-t-[4px] border-t-neon bg-white p-6 text-ink sm:p-8',
+    'relative overflow-hidden border border-white/15 border-t-[6px] border-t-neon bg-brand p-6 text-white shadow-[10px_10px_0_0_rgba(0,0,0,0.22)] sm:p-10',
     className,
   ]}
   aria-labelledby={`${id}-heading`}
 >
-  <p class="eyebrow flex items-center gap-3 text-ink/60">
-    <span class="h-px w-8 shrink-0 bg-brand" aria-hidden="true"></span>
-    Request a quote
-  </p>
-  <h2 id={`${id}-heading`} class="mt-3 text-[30px] leading-[1.05] tracking-[-0.03em] sm:text-[34px]">{heading}</h2>
-  <p class="mt-3 text-body leading-[1.6] text-ink/70">{site.form.intro}</p>
+  <h2
+    id={`${id}-heading`}
+    class="text-center text-[clamp(1.9rem,4.4vw,2.85rem)] font-bold uppercase leading-[1.02] tracking-[-0.01em] text-white"
+  >
+    {heading}
+  </h2>
 
-  <form class="mt-7 space-y-5" data-quote-form data-success-message={fillBusinessPlaceholders(site.form.successMessage)} novalidate>
+  <form
+    class="mt-8 space-y-5"
+    data-quote-form
+    data-success-message={fillBusinessPlaceholders(site.form.successMessage)}
+    novalidate
+  >
     <div class="hidden" aria-hidden="true">
       <label for={`${id}-company`}>Company</label>
       <input id={`${id}-company`} name="company" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
-    <div class="grid gap-5 sm:grid-cols-2">
-      <div>
-        <label for={`${id}-name`} class="field-label">
-          Name <span class="text-brand" aria-hidden="true">*</span>
-        </label>
-        <input
-          id={`${id}-name`}
-          name="name"
-          type="text"
-          class="field-input"
-          autocomplete="name"
-          placeholder="[Your name]"
-          required
-          aria-describedby={`${id}-name-error`}
-          data-error-required="Enter your name."
-        />
-        <p id={`${id}-name-error`} class="field-error hidden"></p>
-      </div>
-
-      <div>
-        <label for={`${id}-phone`} class="field-label">
-          Phone <span class="text-brand" aria-hidden="true">*</span>
-        </label>
-        <input
-          id={`${id}-phone`}
-          name="phone"
-          type="tel"
-          class="field-input"
-          inputmode="tel"
-          autocomplete="tel"
-          placeholder="[Your phone]"
-          pattern="[0-9+\(\)\s.\-]{7,}"
-          required
-          aria-describedby={`${id}-phone-error`}
-          data-error-required="Enter your phone number."
-          data-error-pattern="Enter a phone number with at least 7 digits."
-        />
-        <p id={`${id}-phone-error`} class="field-error hidden"></p>
-      </div>
+    <div>
+      <label for={`${id}-name`} class="field-label">
+        Full name <span class="text-neon" aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${id}-name`}
+        name="name"
+        type="text"
+        class="field-input"
+        autocomplete="name"
+        placeholder="[Your name]"
+        required
+        aria-describedby={`${id}-name-error`}
+        data-error-required="Enter your name."
+      />
+      <p id={`${id}-name-error`} class="field-error hidden"></p>
     </div>
-
-    {
-      full && (
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for={`${id}-email`} class="field-label">
-              Email <span class="font-normal text-ink/55">(optional)</span>
-            </label>
-            <input
-              id={`${id}-email`}
-              name="email"
-              type="email"
-              class="field-input"
-              autocomplete="email"
-              placeholder="[Your email]"
-              aria-describedby={`${id}-email-error`}
-              data-error-type="Enter an email address like name@example.com."
-            />
-            <p id={`${id}-email-error`} class="field-error hidden"></p>
-          </div>
-
-          <div>
-            <label for={`${id}-town`} class="field-label">
-              Town <span class="font-normal text-ink/55">(optional)</span>
-            </label>
-            <select id={`${id}-town`} name="town" class="field-input" aria-describedby={`${id}-town-error`}>
-              <option value="">Select a town</option>
-              {site.towns.map((town) => <option value={town.name}>{town.name}</option>)}
-              <option value="Other">Other / not listed</option>
-            </select>
-            <p id={`${id}-town-error`} class="field-error hidden"></p>
-          </div>
-        </div>
-      )
-    }
 
     <div>
-      <label for={`${id}-service`} class="field-label">
-        Service <span class="text-brand" aria-hidden="true">*</span>
+      <label for={`${id}-phone`} class="field-label">
+        Phone <span class="text-neon" aria-hidden="true">*</span>
       </label>
-      <select
-        id={`${id}-service`}
-        name="service"
+      <input
+        id={`${id}-phone`}
+        name="phone"
+        type="tel"
         class="field-input"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="[Your phone]"
+        pattern="[0-9+\(\)\s.\-]{7,}"
         required
-        aria-describedby={`${id}-service-error`}
-        data-error-required="Choose a service."
-      >
-        <option value="">Select a service</option>
-        {site.services.map((service) => <option value={service.name}>{service.name}</option>)}
-        <option value="Other">Not sure / something else</option>
-      </select>
-      <p id={`${id}-service-error`} class="field-error hidden"></p>
+        aria-describedby={`${id}-phone-error`}
+        data-error-required="Enter your phone number."
+        data-error-pattern="Enter a phone number with at least 7 digits."
+      />
+      <p id={`${id}-phone-error`} class="field-error hidden"></p>
     </div>
 
-    {
-      full && (
-        <div>
-          <label for={`${id}-message`} class="field-label">
-            Job details <span class="text-brand" aria-hidden="true">*</span>
-          </label>
-          <textarea
-            id={`${id}-message`}
-            name="message"
-            class="field-input min-h-28 resize-y"
-            rows="4"
-            placeholder="[Tell us what you need, where the job is, and when you would like it done.]"
-            required
-            aria-describedby={`${id}-message-error`}
-            data-error-required="Tell us a little about the job."
-          ></textarea>
-          <p id={`${id}-message-error`} class="field-error hidden"></p>
-        </div>
-      )
-    }
+    <div>
+      <label for={`${id}-message`} class="field-label">
+        Short message about your needs <span class="text-neon" aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id={`${id}-message`}
+        name="message"
+        class="field-input min-h-32 resize-y"
+        rows={full ? 5 : 4}
+        placeholder="[Tell us what you need, where the job is, and when you would like it done.]"
+        required
+        aria-describedby={`${id}-message-error`}
+        data-error-required="Tell us a little about the job."
+      ></textarea>
+      <p id={`${id}-message-error`} class="field-error hidden"></p>
+    </div>
 
-    <button type="submit" class="btn btn-accent group w-full">
+    <div>
+      <label for={`${id}-consent`} class="flex cursor-pointer items-start gap-3 text-[15px] leading-[1.5] text-white/90">
+        <input
+          id={`${id}-consent`}
+          name="consent"
+          type="checkbox"
+          class="mt-0.5 h-[20px] w-[20px] shrink-0 cursor-pointer accent-neon"
+          required
+          aria-describedby={`${id}-consent-error`}
+          data-error-required="Please agree to the terms to send your request."
+        />
+        <span>I agree to the <a href="/terms/" class="link-dark-accent">terms and conditions</a> and the <a href="/privacy/" class="link-dark-accent">privacy policy</a>.</span>
+      </label>
+      <p id={`${id}-consent-error`} class="field-error hidden"></p>
+    </div>
+
+    <button type="submit" class="btn btn-neon group min-h-16 w-full text-[17px] font-bold uppercase tracking-[0.08em]">
       Send my request
-      <Icon name="arrow-right" class="btn-icon h-4 w-4" />
+      <Icon name="arrow-right" class="btn-icon h-5 w-5" />
     </button>
 
     <p
-      class="hidden rounded-[2px] border border-emerald-300 bg-emerald-50 px-4 py-3 text-[15px] leading-[1.55] text-emerald-950 focus:outline-none"
+      class="hidden rounded-[8px] border border-emerald-300 bg-emerald-50 px-4 py-3 text-[15px] leading-[1.55] text-emerald-950 focus:outline-none"
       role="status"
       aria-live="polite"
       tabindex="-1"
       data-form-status
     ></p>
 
-    <p class="text-[14px] leading-[1.55] text-ink/55">{site.form.note}</p>
+    <p class="text-center text-[13px] leading-[1.55] text-white/50">{site.form.note}</p>
   </form>
 </section>
 
@@ -199,6 +160,10 @@ const full = variant === 'full';
 
     fields.forEach((field) => {
       field.addEventListener('blur', () => {
+        if (field instanceof HTMLInputElement && field.type === 'checkbox') {
+          if (field.checked) validateField(field);
+          return;
+        }
         if (field.value.trim() !== '') validateField(field);
       });
       field.addEventListener('input', () => {
